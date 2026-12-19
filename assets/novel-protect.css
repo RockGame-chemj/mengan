@@ -1,0 +1,100 @@
+/* ============================================================
+   长篇正文保护样式
+   配合 novel-protect.js 使用，仅作用于加了 .protected 的阅读页
+   ============================================================ */
+
+/* 正文不可选中、不可拖拽 */
+body.protected .protected-text,
+body.protected .novel-intro .blurb {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;   /* iOS 长按菜单 */
+}
+
+/* 全站禁右键时，图片也不出现系统菜单 */
+body.protected img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+/* 检测到开发者工具 / 异常时，正文打码隐藏。
+   用伪元素画一个不透明的遮罩盖住正文，提示文字保持清晰。 */
+body.protected.devtools-open .protected-text,
+body.protected.suspicious .protected-text {
+  position: relative;
+  pointer-events: none;
+}
+body.protected.devtools-open .protected-text::after,
+body.protected.suspicious .protected-text::after {
+  content: "检测到异常操作，内容已隐藏";
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 5rem;
+  background: var(--bg);
+  color: var(--text-3);
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: .05em;
+}
+
+/* 阅读提示卡片 */
+.protect-card .protect-tip {
+  display: flex; gap: .6rem; align-items: flex-start;
+  padding: .85rem .9rem;
+}
+.protect-card .protect-tip svg {
+  width: 18px; height: 18px; flex: 0 0 auto;
+  color: var(--accent-2); margin-top: .15rem;
+}
+.protect-card .protect-tip p {
+  margin: 0; font-size: .82rem; line-height: 1.7; color: var(--text-2);
+}
+
+/* 全屏水印容器：由 JS 注入平铺的水印节点 */
+#novel-watermark {
+  position: fixed; inset: 0; z-index: 9998;
+  pointer-events: none; overflow: hidden;
+}
+.wm-item {
+  position: absolute;
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: var(--text-3);
+  opacity: .13;
+  transform: rotate(-24deg);
+  user-select: none;
+}
+
+/* 提示浮层 */
+.protect-toast {
+  position: fixed; left: 50%; bottom: 2rem;
+  transform: translate(-50%, 1.5rem);
+  z-index: 10000;
+  padding: .75rem 1.2rem;
+  border-radius: 100px;
+  background: color-mix(in srgb, var(--text) 92%, transparent);
+  color: var(--bg);
+  font-size: .85rem; letter-spacing: .03em;
+  box-shadow: var(--shadow-2);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
+}
+.protect-toast.show {
+  opacity: 1; transform: translate(-50%, 0);
+}
+
+/* 打印时彻底隐藏正文 */
+@media print {
+  body.protected .protected-text { display: none !important; }
+  body.protected .protected-text::after {
+    content: "本文档受版权保护，禁止打印。";
+    display: block;
+  }
+}
