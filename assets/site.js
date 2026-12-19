@@ -24,14 +24,14 @@
     root.setAttribute("data-theme", t);
     root.style.colorScheme = t;
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", t === "light" ? "#f3eee6" : "#100e0c");
+    if (m) m.setAttribute("content", t === "light" ? "#fdfaf7" : "#2a2422");
     var btn = document.getElementById("themeBtn");
     if (btn) {
       btn.setAttribute("aria-label", t === "light" ? "切换到深色模式" : "切换到浅色模式");
       btn.title = t === "light" ? "深色模式" : "浅色模式";
     }
   }
-  applyTheme(get(LS.theme, "dark"));
+  applyTheme(get(LS.theme, "light"));
 
   document.addEventListener("click", function (e) {
     var t = e.target.closest("#themeBtn");

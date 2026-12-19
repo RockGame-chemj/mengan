@@ -1,71 +1,76 @@
 /* ============================================================
    祝梦安 · 个人博客  |  design system
-   dark-first editorial · ink & cream & ember
+   gentle & literary · blush & cream & sage
    ============================================================ */
+
+/* ---------- fonts ---------- */
+@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css');
 
 /* ---------- tokens ---------- */
 :root {
-  --bg:          #100e0c;
-  --bg-2:        #171412;
-  --panel:       #1b1815;
-  --panel-2:     #221e1a;
-  --line:        #302a24;
-  --line-soft:   #262019;
+  --bg:          #fdfaf7;
+  --bg-2:        #faf6f2;
+  --panel:       #ffffff;
+  --panel-2:     #f9f5f1;
+  --line:        #ebe4dd;
+  --line-soft:   #f2ede7;
 
-  --text:        #ece6dc;
-  --text-2:      #a89f92;
-  --text-3:      #746c61;
+  --text:        #3d3530;
+  --text-2:      #796b5f;
+  --text-3:      #a39488;
 
-  --accent:      #d4713f;
-  --accent-2:    #e08a55;
-  --accent-soft: rgba(212, 113, 63, 0.14);
+  --accent:      #d4a5a5;
+  --accent-2:    #c99191;
+  --accent-soft: rgba(212, 165, 165, 0.15);
 
-  --paper:       #efe9df;
-  --paper-2:     #e6dfd2;
-  --ink:         #1a1613;
-  --ink-2:       #4a423a;
-  --on-cover:    #f5f0e8;
+  --paper:       #fffcf9;
+  --paper-2:     #faf7f4;
+  --ink:         #3d3530;
+  --ink-2:       #796b5f;
+  --on-cover:    #ffffff;
 
-  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong",
-           "SimSun", "宋体", Georgia, "Times New Roman", serif;
-  --sans:  "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "微软雅黑",
-           -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --serif: "LXGW WenKai", "霞鹜文楷", "Noto Serif SC", "Source Han Serif SC", 
+           "Songti SC", "STSong", "SimSun", "宋体", Georgia, serif;
+  --sans:  "LXGW WenKai", "霞鹜文楷", "Noto Sans SC", "PingFang SC", 
+           "Microsoft YaHei", "微软雅黑", -apple-system, BlinkMacSystemFont, 
+           "Segoe UI", system-ui, sans-serif;
   --mono:  "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 
-  --fs-read: 1.0625rem;   /* reader base, scaled by .reader[data-fs]  */
+  --fs-read: 1.0625rem;
   --lh-read: 2.05;
   --measure: 34em;
 
-  --r-s: 4px;
-  --r-m: 8px;
-  --r-l: 14px;
+  --r-s: 6px;
+  --r-m: 12px;
+  --r-l: 18px;
 
-  --shadow-1: 0 1px 2px rgba(0,0,0,.4);
-  --shadow-2: 0 18px 44px -18px rgba(0,0,0,.75);
-  --shadow-3: 0 34px 70px -26px rgba(0,0,0,.85);
+  --shadow-1: 0 1px 3px rgba(61,53,48,.08);
+  --shadow-2: 0 8px 20px -6px rgba(61,53,48,.12);
+  --shadow-3: 0 12px 32px -8px rgba(61,53,48,.15);
 
-  --nav-h: 62px;
+  --nav-h: 64px;
   --ease: cubic-bezier(.22,.61,.36,1);
 }
 
-html[data-theme="light"] {
-  --bg:          #f3eee6;
-  --bg-2:        #ece5da;
-  --panel:       #fbf7f1;
-  --panel-2:     #f4eee4;
-  --line:        #ddd3c4;
-  --line-soft:   #e7ded0;
+html[data-theme="dark"] {
+  --bg:          #2a2422;
+  --bg-2:        #33302d;
+  --panel:       #3a3633;
+  --panel-2:     #423e3a;
+  --line:        #4f4a45;
+  --line-soft:   #443f3a;
 
-  --text:        #221d18;
-  --text-2:      #6b6157;
-  --text-3:      #948a7d;
+  --text:        #ece6dc;
+  --text-2:      #b8aea0;
+  --text-3:      #8a7f72;
 
-  --accent:      #b6532a;
-  --accent-2:    #9d4522;
-  --accent-soft: rgba(182, 83, 42, 0.10);
+  --accent:      #d4a5a5;
+  --accent-2:    #c99191;
+  --accent-soft: rgba(212, 165, 165, 0.15);
 
-  --shadow-2: 0 18px 44px -20px rgba(70,55,40,.28);
-  --shadow-3: 0 34px 70px -30px rgba(70,55,40,.34);
+  --shadow-1: 0 1px 3px rgba(0,0,0,.3);
+  --shadow-2: 0 8px 20px -6px rgba(0,0,0,.4);
+  --shadow-3: 0 12px 32px -8px rgba(0,0,0,.5);
 }
 
 /* ---------- reset ---------- */
@@ -93,12 +98,12 @@ body::before {
   position: fixed; inset: 0;
   pointer-events: none; z-index: 0;
   background:
-    radial-gradient(900px 520px at 78% -8%, var(--accent-soft), transparent 70%),
-    radial-gradient(700px 480px at 6% 4%, rgba(120,110,95,.07), transparent 72%);
+    radial-gradient(850px 600px at 75% 8%, var(--accent-soft), transparent 65%),
+    radial-gradient(700px 500px at 20% 85%, rgba(212,165,165,.08), transparent 70%);
 }
-html[data-theme="light"] body::before {
+html[data-theme="dark"] body::before {
   background:
-    radial-gradient(900px 520px at 80% -10%, var(--accent-soft), transparent 70%);
+    radial-gradient(850px 600px at 75% 8%, var(--accent-soft), transparent 65%);
 }
 
 img { max-width: 100%; display: block; }
